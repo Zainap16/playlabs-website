@@ -1,13 +1,14 @@
 ---
 import { navLinks } from '../data/content';
+import { url } from '../utils';
 ---
 
 <header>
   <div class="container bar">
-    <a class="logo" href="/">PLAYLABS</a>
+    <a class="logo" href={url('/')}>PLAYLABS</a>
     <nav>
            {navLinks.map((link) => (
-        <a class:list={{ cta: link.cta }} href={link.href}>{link.label}</a>
+        <a class:list={{ cta: link.cta }} href={url(link.href)}>{link.label}</a>
       ))}
     </nav>
   </div>

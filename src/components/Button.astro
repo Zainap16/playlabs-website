@@ -1,8 +1,9 @@
 ---
 const {href, variant = 'primary'} = Astro.props
+import { url } from '../utils';
 ---
 
-<a class:list={['btn', variant]} href={href}><slot /></a>
+<a class:list={['btn', variant]} href={url(href)}><slot /></a>
 
 <style>
   .btn {

@@ -1,12 +1,13 @@
 ---
 const { number, title, text, href, linkLabel } = Astro.props;
+import { url } from '../utils';
 ---
 
 <article>
   <span class="chip">{number}</span>
   <h3>{title}</h3>
   <p>{text}</p>
-  <a href={href}>{linkLabel} →</a>
+  <a href={url(href)}>{linkLabel} →</a>
 </article>
 
 <style>
