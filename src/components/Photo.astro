@@ -1,0 +1,33 @@
+---
+const { label, color = 'blue', minHeight = 320, round = false } = Astro.props;
+---
+
+<div
+  class:list={['photo', { round }]}
+  style={`background: var(--${color}); min-height: ${minHeight}px`}
+  role="img"
+  aria-label={`Photo placeholder: ${label}`}
+>
+  Photo · {label}
+</div>
+
+<style>
+  .photo {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 16px;
+    text-align: center;
+    font-size: 14px;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    border: var(--border);
+    border-radius: 32px;
+    box-shadow: 8px 8px 0 var(--ink);
+  }
+  .round {
+    border-radius: 50%;
+    aspect-ratio: 1;
+  }
+</style>

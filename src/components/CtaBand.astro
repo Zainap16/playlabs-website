@@ -1,0 +1,29 @@
+---
+import Band from './Band.astro';
+import Button from './Button.astro';
+
+const {
+  title = 'Collaborate with us',
+  text = 'Whether you want to volunteer, donate or be part of the movement, tell us and we’ll be in touch.',
+} = Astro.props;
+---
+
+<Band color="purple" narrow>
+  <h2>{title}</h2>
+  <p>{text}</p>
+  <Button href="/get-involved/">Get involved</Button>
+</Band>
+
+<style>
+  h2 {
+    margin: 0 0 20px;
+    font-size: clamp(44px, 7vw, 88px);
+    line-height: 0.95;
+    letter-spacing: -0.02em;
+  }
+  p {
+    margin: 0 auto 28px;
+    max-width: 640px;
+    font-size: 24px;
+  }
+</style>

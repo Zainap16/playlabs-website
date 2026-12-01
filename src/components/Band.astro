@@ -1,0 +1,20 @@
+---
+const { color, narrow = false } = Astro.props;
+---
+
+<section style={`background: var(--${color})`}>
+  <div class:list={['container', { narrow }]}>
+    <slot />
+  </div>
+</section>
+
+<style>
+  section {
+    padding-block: 88px;
+    border-bottom: var(--border);
+  }
+  .narrow {
+    max-width: 900px;
+    text-align: center;
+  }
+</style>

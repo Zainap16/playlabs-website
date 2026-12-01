@@ -1,16 +1,203 @@
 ---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Band from '../components/Band.astro';
+import Button from '../components/Button.astro';
+import PillarCard from '../components/PillarCard.astro';
+import ProgrammeCard from '../components/ProgrammeCard.astro';
+import { pillars, programmes } from '../data/content';
+import Photo from '../components/Photo.astro'
+import CtaBand from '../components/CtaBand.astro';
+
+const tagline = 'Opening the tech space, one young mind at a time.';
 ---
 
-<html lang="en">
-	<head>
-		<meta charset="utf-8" />
-		<link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-		<link rel="icon" href="/favicon.ico" />
-		<meta name="viewport" content="width=device-width" />
-		<meta name="generator" content={Astro.generator} />
-		<title>Astro</title>
-	</head>
-	<body>
-		<h1>Astro</h1>
-	</body>
-</html>
+<BaseLayout title="Home">
+  <!-- HERO (its own look, so it doesn't use Band) -->
+  <section class="hero">
+    <div class="container inner">
+      <h1>PLAYLABS</h1>
+      <div class="institute">INSTITUTE</div>
+      <p class="tagline">{tagline}</p>
+      <div class="actions">
+        <Button href="/get-involved/">Get involved</Button>
+        <Button href="/impact/" variant="light">See our impact</Button>
+      </div>
+    </div>
+  </section>
+
+  <!-- WHAT DRIVES US -->
+  <Band color="orange">
+    <p class="eyebrow">What drives us</p>
+    <h2>What would it take for a young person to see themselves in tech?</h2>
+    <p class="lead">
+      Every workshop, game jam, and tool we build starts with that question. Here is how we’re answering it.
+    </p>
+    <div class="cards">
+      {pillars.map((p) => (
+        <PillarCard
+          number={p.number}
+          title={p.title}
+          text={p.text}
+          href={p.href}
+          linkLabel={p.linkLabel}
+        />
+      ))}
+    </div>
+  </Band>
+
+  <!-- WHAT WE'VE BUILT -->
+  <Band color="blue">
+    <div class="heading-row">
+      <h2>What we’ve built</h2>
+      <a href="/impact/">All our impact →</a>
+    </div>
+    <div class="programmes">
+      {programmes.map((p) => <ProgrammeCard {...p} />)}
+    </div>
+  </Band>
+
+  <!-- OUR STORY -->
+  <Band color="pink">
+    <div class="story">
+     <div class="story-photo"><Photo label="team group shot" minHeight={360} /></div>
+      <div class="story-text">
+        <p class="eyebrow">Our story</p>
+        <h2>We’re rebuilding the door.</h2>
+        <p class="lead">
+          PlayLabs Institute began with a simple but stubborn belief: the tech space wasn’t built with everyone in mind.
+        </p>
+        <div><Button href="/about/">Read our story</Button></div>
+      </div>
+    </div>
+  </Band>
+
+  <!-- CALL TO ACTION -->
+  <CtaBand />
+
+</BaseLayout>
+
+<style>
+  /* Hero */
+  .hero {
+    color: white;
+    background: linear-gradient(135deg, #2a0a0a 0%, #5a2470 55%, #852c2c 100%);
+    border-bottom: var(--border);
+  }
+  .inner {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    gap: 18px;
+    padding-block: 96px 112px;
+  }
+  h1 {
+    margin: 0;
+    font-size: clamp(56px, 13vw, 176px);
+    line-height: 0.9;
+    letter-spacing: -0.03em;
+    text-shadow: 8px 8px 0 var(--purple);
+  }
+  .institute {
+    font-size: 34px;
+    font-weight: 800;
+    letter-spacing: 0.3em;
+  }
+  .tagline {
+    margin: 8px 0 0;
+    max-width: 720px;
+    font-size: 30px;
+    font-weight: 600;
+    line-height: 1.2;
+  }
+  .actions {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 16px;
+    margin-top: 16px;
+  }
+
+  /* Shared by all bands */
+  .eyebrow {
+    margin: 0 0 12px;
+    font-size: 16px;
+    font-weight: 700;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+  }
+  h2 {
+    margin: 0 0 24px;
+    max-width: 900px;
+    font-size: clamp(40px, 6vw, 72px);
+    line-height: 0.98;
+    letter-spacing: -0.02em;
+    color: var(--maroon);
+  }
+  .lead {
+    margin: 0;
+    max-width: 760px;
+    font-size: 24px;
+  }
+
+  /* What drives us */
+  .cards {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 28px;
+    margin-top: 48px;
+  }
+
+  /* What we've built */
+  .heading-row {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 16px;
+    margin-bottom: 40px;
+  }
+  .heading-row h2 {
+    margin: 0;
+  }
+  .heading-row a {
+    font-weight: 700;
+    color: var(--maroon);
+  }
+  .programmes {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+    gap: 24px;
+  }
+
+  /* Our story */
+  .story {
+    display: flex;
+	flex-direction:row-reverse ;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 48px;
+  }
+ .story-photo {
+  flex: 1 1 400px;
+}
+  .story-text {
+    flex: 1 1 420px;
+  }
+  .story-text h2 {
+    margin-bottom: 20px;
+  }
+  .story-text .lead {
+    margin-bottom: 24px;
+  }
+
+  /* Call to action */
+  .cta-title {
+    max-width: none;
+    font-size: clamp(44px, 7vw, 88px);
+    color: var(--ink);
+  }
+  .cta-text {
+    margin: 0 auto 28px;
+  }
+</style>

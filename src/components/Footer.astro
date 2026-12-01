@@ -1,0 +1,93 @@
+---
+import { site, navLinks } from '../data/content';
+const year = new Date().getFullYear();
+---
+
+<footer>
+  <div class="container top">
+    <div class="brand">
+      <div class="wordmark">PLAYLABS</div>
+      <div class="sub">INSTITUTE</div>
+      <p>{site.tagline}</p>
+    </div>
+
+    <div>
+      <h2>Explore</h2>
+      <ul>
+        {navLinks.map((link) => (
+          <li><a href={link.href}>{link.label}</a></li>
+        ))}
+      </ul>
+    </div>
+
+    <div>
+      <h2>Contact us</h2>
+      <p>{site.email}</p>
+      <p>{site.social}</p>
+    </div>
+  </div>
+
+  <div class="legal">
+    <div class="container">© {year} {site.name}</div>
+  </div>
+</footer>
+
+<style>
+  footer {
+    background: var(--maroon);
+    color: var(--pink);
+  }
+  .top {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: 40px 64px;
+    padding-block: 64px 40px;
+  }
+  .brand {
+    flex: 1 1 280px;
+    max-width: 420px;
+  }
+  .wordmark {
+    font-size: 40px;
+    font-weight: 800;
+    color: white;
+    text-shadow: 4px 4px 0 var(--purple);
+  }
+  .sub {
+    margin-top: 6px;
+    font-size: 16px;
+    font-weight: 800;
+    letter-spacing: 0.3em;
+    color: white;
+  }
+  .brand p {
+    margin: 16px 0 0;
+  }
+  h2 {
+    margin: 0 0 12px;
+    font-size: 16px;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: white;
+  }
+  ul {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+  a {
+    color: var(--pink);
+  }
+  p {
+    margin: 0 0 8px;
+  }
+  .legal {
+    padding-block: 20px;
+    font-size: 14px;
+    border-top: 2px solid rgba(255, 167, 209, 0.35);
+  }
+</style>

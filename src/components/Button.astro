@@ -1,0 +1,29 @@
+---
+const {href, variant = 'primary'} = Astro.props
+---
+
+<a class:list={['btn', variant]} href={href}><slot /></a>
+
+<style>
+  .btn {
+    display: inline-block;
+    padding: 14px 28px;
+    font-size: 18px;
+    font-weight: 700;
+    color: var(--ink);
+    text-decoration: none;
+    border: var(--border);
+    border-radius: 999px;
+    box-shadow: 5px 5px 0 var(--ink);
+  }
+  .primary {
+    background: var(--orange);
+  }
+  .light {
+    background: white;
+  }
+  .btn:hover {
+    transform: translate(2px, 2px);
+    box-shadow: 3px 3px 0 var(--ink);
+  }
+</style>

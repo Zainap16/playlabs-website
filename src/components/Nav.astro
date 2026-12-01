@@ -1,0 +1,54 @@
+---
+import { navLinks } from '../data/content';
+---
+
+<header>
+  <div class="container bar">
+    <a class="logo" href="/">PLAYLABS</a>
+    <nav>
+           {navLinks.map((link) => (
+        <a class:list={{ cta: link.cta }} href={link.href}>{link.label}</a>
+      ))}
+    </nav>
+  </div>
+</header>
+
+<style>
+  header {
+    background: var(--purple);
+    border-bottom: var(--border);
+  }
+  .bar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 16px;
+    padding-block: 14px;
+  }
+  .logo {
+    font-size: 28px;
+    font-weight: 800;
+    color: white;
+    text-shadow: 3px 3px 0 var(--ink);
+    text-decoration: none;
+  }
+  nav {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 8px 28px;
+  }
+  nav a {
+    color: var(--ink);
+    font-weight: 700;
+    text-decoration: none;
+  }
+  .cta {
+    background: var(--orange);
+    padding: 10px 20px;
+    border: var(--border);
+    border-radius: 999px;
+    box-shadow: 3px 3px 0 var(--ink);
+  }
+</style>

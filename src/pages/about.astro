@@ -1,0 +1,162 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Band from '../components/Band.astro';
+import Photo from '../components/Photo.astro';
+import CtaBand from '../components/CtaBand.astro';
+import { partners } from '../data/content';
+---
+
+<BaseLayout title="About">
+  <Band color="blue">
+    <p class="eyebrow">About</p>
+    <h1>Our Story</h1>
+    <p class="intro">
+      PlayLabs Institute began with a simple but stubborn belief: the tech space wasn’t built with everyone in mind,
+      so we’re rebuilding the door.
+    </p>
+
+    <div class="story">
+      <div class="photo">
+        <Photo label="event / partnership banner" color="pink" minHeight={520} />
+      </div>
+      <div class="text">
+        <p>
+          Founded by Kamogelo, a game designer and creative technologist from a village in South Africa, PlayLabs grew
+          out of a career spent moving between civil engineering, game writing, and community-based digital literacy
+          work.
+        </p>
+        <p>
+          That path made one thing clear: young people in rural, township, and underserved communities are just as
+          capable, curious, and creative as anyone in the tech industry’s traditional centers. They just haven’t been
+          given the same access, tools, or invitation.
+        </p>
+        <p class="punch">PlayLabs exists to change that.</p>
+      </div>
+    </div>
+  </Band>
+
+  <Band color="pink">
+    <div class="founder">
+      <div class="founder-photo">
+        <Photo label="Kamogelo" color="purple" round />
+      </div>
+      <div class="founder-text">
+        <p class="eyebrow">Founder</p>
+        <h2 class="display">Kamogelo</h2>
+        <p class="lead">A game designer and creative technologist from a village in South Africa.</p>
+        <ul class="chips">
+          <li>Civil engineering</li>
+          <li>Game writing</li>
+          <li>Digital literacy</li>
+        </ul>
+      </div>
+    </div>
+  </Band>
+
+  <Band color="orange">
+    <h2 class="display">Who we’ve worked with</h2>
+    <p class="lead partners-intro">
+      Partners and programmes behind our game jams, workshops and tools. Swap these cards for logos when you have them.
+    </p>
+    <ul class="partners">
+      {partners.map((name) => <li>{name}</li>)}
+    </ul>
+  </Band>
+
+  <CtaBand title="Help us rebuild the door" text="Volunteer, donate or collaborate with us." />
+</BaseLayout>
+
+<style>
+  h1 {
+    margin: 12px 0 32px;
+    font-size: clamp(56px, 10vw, 136px);
+    line-height: 0.9;
+    letter-spacing: -0.03em;
+    color: var(--maroon);
+  }
+  .intro {
+    margin: 0 0 56px;
+    max-width: 900px;
+    font-size: clamp(26px, 3.4vw, 40px);
+    font-weight: 700;
+    line-height: 1.2;
+  }
+  .story {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: flex-start;
+    gap: 48px;
+  }
+  .photo {
+    flex: 1 1 380px;
+  }
+  .text {
+    flex: 1 1 440px;
+    max-width: 640px;
+    display: flex;
+    flex-direction: column;
+    gap: 24px;
+    font-size: 21px;
+    line-height: 1.6;
+  }
+  .text p {
+    margin: 0;
+  }
+  .punch {
+    font-size: 32px;
+    font-weight: 800;
+    line-height: 1.1;
+    color: var(--maroon);
+  }
+
+  .founder {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 48px;
+  }
+  .founder-photo {
+    width: 300px;
+  }
+  .founder-text {
+    flex: 1 1 440px;
+  }
+  .chips {
+    list-style: none;
+    margin: 24px 0 0;
+    padding: 0;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+  }
+  .chips li {
+    padding: 8px 18px;
+    font-weight: 700;
+    background: white;
+    border: var(--border);
+    border-radius: 999px;
+  }
+
+  .partners-intro {
+    max-width: 680px;
+    margin-bottom: 40px;
+  }
+  .partners {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 20px;
+  }
+  .partners li {
+    padding: 28px 20px;
+    text-align: center;
+    font-size: 22px;
+    font-weight: 800;
+    background: white;
+    border: var(--border);
+    border-radius: 20px;
+    box-shadow: 5px 5px 0 var(--ink);
+  }
+</style>
