@@ -2,6 +2,18 @@
 import Band from './Band.astro';
 import Photo from './Photo.astro';
 
+interface Props {
+  color: 'blue' | 'orange' | 'pink' | 'purple';
+  number: string;
+  title: string;
+  intro: string;
+  items: string[];
+  photoLabel: string;
+  photoColor: string;
+  photoHeight?: number;
+  reverse?: boolean;
+}
+
 const { color, number, title, intro, items, photoLabel, photoColor, photoHeight = 520, reverse = false } = Astro.props;
 ---
 

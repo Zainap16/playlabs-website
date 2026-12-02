@@ -6,6 +6,7 @@
   --purple: #c96ce6;
   --pink: #ffa7d1;
   --border: 3px solid var(--ink);
+  --font: 'Bricolage Grotesque Variable', system-ui, sans-serif;
 }
 
 *,
@@ -16,10 +17,16 @@
 
 body {
   margin: 0;
-  font-family: system-ui, sans-serif;
+  font-family: --font;
   font-size: 18px;
   line-height: 1.5;
   color: var(--ink);
+}
+
+h1,
+h2,
+h3 {
+  font-weight: 800;
 }
 
 .container {
@@ -46,4 +53,10 @@ body {
 .lead {
   margin: 0;
   font-size: 24px;
+}
+
+@media (max-width: 600px) {
+  .container {
+    padding-inline: 20px;
+  }
 }

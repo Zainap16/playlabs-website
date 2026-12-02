@@ -1,0 +1,198 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Band from '../components/Band.astro';
+import { site } from '../data/content';
+
+const action = site.formEndpoint || '#';
+---
+
+<BaseLayout title="Get involved">
+  <Band color="blue">
+    <div class="wrap">
+      <div class="intro">
+        <p class="eyebrow">Get involved</p>
+        <h1>Collaborate with us</h1>
+        <p class="lead">
+          Whether you want to volunteer, donate or be part of the movement, complete the form and we’ll be in touch.
+        </p>
+        <div class="direct">
+          <p class="eyebrow small">Prefer to write directly?</p>
+          <p class="mail">{site.email}</p>
+        </div>
+      </div>
+
+      <form action={action} method="post">
+        <h2>Collaboration form</h2>
+
+        <div class="field">
+          <label for="name">Name</label>
+          <input id="name" name="name" type="text" autocomplete="name" required />
+        </div>
+
+        <div class="field">
+          <label for="email">Email address</label>
+          <input id="email" name="email" type="email" autocomplete="email" required />
+        </div>
+
+        <fieldset>
+          <legend>I’d like to…</legend>
+          <div class="options">
+            <label class="opt blue"><input type="radio" name="interest" value="volunteer" /> Volunteer</label>
+            <label class="opt pink"><input type="radio" name="interest" value="donate" /> Donate</label>
+            <label class="opt purple"><input type="radio" name="interest" value="collaborate" /> Collaborate</label>
+          </div>
+        </fieldset>
+
+        <div class="field">
+          <label for="message">Leave a message</label>
+          <textarea id="message" name="message" rows="5"></textarea>
+        </div>
+
+        <button type="submit">Send message</button>
+      </form>
+    </div>
+  </Band>
+</BaseLayout>
+
+<style>
+  .wrap {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: flex-start;
+    gap: 56px;
+  }
+  .intro {
+    flex: 1 1 380px;
+  }
+  h1 {
+    margin: 0 0 24px;
+    font-size: clamp(48px, 8vw, 104px);
+    line-height: 0.92;
+    letter-spacing: -0.03em;
+    color: var(--maroon);
+  }
+  .lead {
+    margin: 0 0 32px;
+    max-width: 520px;
+    font-size: 24px;
+  }
+  .direct {
+    max-width: 420px;
+    padding: 20px 24px;
+    background: white;
+    border: var(--border);
+    border-radius: 20px;
+    box-shadow: 5px 5px 0 var(--ink);
+  }
+  .small {
+    margin-bottom: 6px;
+    font-size: 14px;
+  }
+  .mail {
+    margin: 0;
+    font-size: 20px;
+    font-weight: 700;
+  }
+
+  form {
+    flex: 1 1 460px;
+    max-width: 600px;
+    display: flex;
+    flex-direction: column;
+    gap: 24px;
+    padding: 36px;
+    background: white;
+    border: var(--border);
+    border-radius: 28px;
+    box-shadow: 8px 8px 0 var(--ink);
+  }
+  h2 {
+    margin: 0;
+    font-size: 36px;
+    color: var(--maroon);
+  }
+  .field {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+  label,
+  legend {
+    font-weight: 700;
+  }
+  input[type='text'],
+  input[type='email'],
+  textarea {
+    width: 100%;
+    padding: 12px 14px;
+    font: inherit;
+    color: var(--ink);
+    background: white;
+    border: var(--border);
+    border-radius: 14px;
+  }
+  input[type='text'],
+  input[type='email'] {
+    height: 52px;
+    padding-block: 0;
+  }
+  textarea {
+    min-height: 150px;
+    resize: vertical;
+  }
+  fieldset {
+    margin: 0;
+    padding: 0;
+    border: 0;
+  }
+  legend {
+    padding: 0;
+    margin-bottom: 10px;
+  }
+  .options {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+  }
+  .opt {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    min-height: 48px;
+    padding: 0 18px;
+    font-size: 16px;
+    border: var(--border);
+    border-radius: 999px;
+    cursor: pointer;
+  }
+  .blue {
+    background: var(--blue);
+  }
+  .pink {
+    background: var(--pink);
+  }
+  .purple {
+    background: var(--purple);
+  }
+  button {
+    min-height: 56px;
+    font: inherit;
+    font-size: 20px;
+    font-weight: 800;
+    color: var(--ink);
+    background: var(--orange);
+    border: var(--border);
+    border-radius: 999px;
+    box-shadow: 5px 5px 0 var(--ink);
+    cursor: pointer;
+  }
+  button:hover {
+    transform: translate(2px, 2px);
+    box-shadow: 3px 3px 0 var(--ink);
+  }
+    @media (max-width: 600px) {
+    form {
+      padding: 24px;
+    }
+  }
+</style>

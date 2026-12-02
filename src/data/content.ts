@@ -57,6 +57,7 @@ export const site = {
   tagline: 'Opening the tech space, one young mind at a time.',
   email: '[EMAIL ADDRESS]',
   social: '[SOCIAL LINKS]',
+  formEndpoint: 'https://formspree.io/f/xnpdewbo',
 };
 
 export const navLinks = [
@@ -73,3 +74,4 @@ export const partners = [
   'University of Johannesburg',
   'Pollicy Data Institute',
 ];
+

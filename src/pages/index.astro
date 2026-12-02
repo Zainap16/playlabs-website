@@ -144,7 +144,9 @@ const tagline = 'Opening the tech space, one young mind at a time.';
   /* What drives us */
   .cards {
     display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    /* grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+     */
+     grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr));
     gap: 28px;
     margin-top: 48px;
   }
@@ -167,7 +169,8 @@ const tagline = 'Opening the tech space, one young mind at a time.';
   }
   .programmes {
     display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+    /* grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); */
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr));
     gap: 24px;
   }
 
@@ -200,5 +203,17 @@ const tagline = 'Opening the tech space, one young mind at a time.';
   }
   .cta-text {
     margin: 0 auto 28px;
+  }
+
+    @media (max-width: 600px) {
+    .inner {
+      padding-block: 64px 72px;
+    }
+    .institute {
+      font-size: 22px;
+    }
+    .tagline {
+      font-size: 24px;
+    }
   }
 </style>
