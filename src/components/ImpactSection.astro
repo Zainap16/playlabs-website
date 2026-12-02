@@ -1,0 +1,91 @@
+---
+import Band from './Band.astro';
+import Photo from './Photo.astro';
+
+const { color, number, title, intro, items, photoLabel, photoColor, photoHeight = 520, reverse = false } = Astro.props;
+---
+
+<Band color={color}>
+  <div class:list={['split', { reverse }]}>
+    <div class="main">
+      <span class="chip">{number}</span>
+      <h2>{title}</h2>
+      <p class="lead">{intro}</p>
+      <ul>
+        {items.map((item) => (
+          <li>
+            <svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#852c2c" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M5 12l5 5 9-10" />
+            </svg>
+            <span>{item}</span>
+          </li>
+        ))}
+      </ul>
+    </div>
+    <div class="side">
+      <Photo label={photoLabel} color={photoColor} minHeight={photoHeight} />
+    </div>
+  </div>
+</Band>
+
+<style>
+  .split {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: flex-start;
+    gap: 56px;
+  }
+  .reverse {
+    flex-direction: row-reverse;
+  }
+  .main {
+    flex: 1 1 520px;
+  }
+  .side {
+    flex: 0 1 400px;
+    width: 100%;
+  }
+  .chip {
+    display: inline-block;
+    margin-bottom: 20px;
+    padding: 4px 14px;
+    font-size: 14px;
+    font-weight: 700;
+    background: white;
+    border: 2px solid var(--ink);
+    border-radius: 999px;
+  }
+  h2 {
+    margin: 0 0 20px;
+    font-size: clamp(48px, 6vw, 80px);
+    line-height: 0.95;
+    letter-spacing: -0.02em;
+    color: var(--maroon);
+  }
+  .lead {
+    margin: 0 0 28px;
+    font-size: 22px;
+  }
+  ul {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+  }
+  li {
+    display: flex;
+    align-items: flex-start;
+    gap: 14px;
+    padding: 16px 20px;
+    line-height: 1.45;
+    background: white;
+    border: var(--border);
+    border-radius: 18px;
+  }
+  svg {
+    flex: none;
+    margin-top: 2px;
+  }
+</style>

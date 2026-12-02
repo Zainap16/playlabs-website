@@ -1,0 +1,104 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Band from '../components/Band.astro';
+import Photo from '../components/Photo.astro';
+import ImpactSection from '../components/ImpactSection.astro';
+import CtaBand from '../components/CtaBand.astro';
+
+const access = [
+  'Hosted the PlayLabs Game Jam, bringing together 10 youth-made games in partnership with Goethe-Institut, A42 House, Jiwe.io, and the University of Johannesburg.',
+  'Deployed SEEN?, a data privacy game, directly into rural North West communities.',
+  'Ran Dipapadi Nights, a tabletop game design workshop hosted at A42 House, opening game design to first-time creators.',
+];
+
+const skills = [
+  'Delivered digital literacy training through DataGuardian, a tool developed during our Pollicy Data Institute fellowship.',
+  'Mentored youth through the full game design and development pipeline, from concept to playable build.',
+  'Built pathways from creative skills (writing, art, design) into technical skills (coding, systems thinking, digital tools).',
+];
+---
+
+<BaseLayout title="Impact">
+  <Band color="pink">
+    <div class="hero">
+      <div class="hero-text">
+        <h1>Our Impact</h1>
+        <p class="lead">
+          Every workshop, game jam, and tool we build starts with the same question: what would it take for this young
+          person to see themselves in tech? Here’s how we’re answering it.
+        </p>
+      </div>
+      <div class="hero-photo">
+        <Photo label="team with controllers" color="purple" />
+      </div>
+    </div>
+  </Band>
+
+  <ImpactSection
+    color="blue"
+    number="01"
+    title="Access"
+    intro="We bring tech and game design into communities where it’s historically been out of reach: rural villages, townships, and underserved areas often left out of the digital economy entirely."
+    items={access}
+    photoLabel="team group portrait"
+    photoColor="orange"
+    photoHeight={560}
+  />
+
+  <ImpactSection
+    color="orange"
+    number="02"
+    title="Skills"
+    intro="We equip youth with real, transferable digital and creative technology skills: not just theory, but hands-on experience building things that work."
+    items={skills}
+    photoLabel="workshop in progress"
+    photoColor="blue"
+    reverse
+  />
+
+  <Band color="pink">
+    <h2 class="display">In the room</h2>
+    <div class="gallery">
+      <div><Photo label="group at a table" color="blue" /></div>
+      <div><Photo label="participants at laptops" color="purple" /></div>
+    </div>
+  </Band>
+
+  <CtaBand />
+</BaseLayout>
+
+<style>
+  h1 {
+    margin: 0 0 24px;
+    font-size: clamp(56px, 11vw, 152px);
+    line-height: 0.88;
+    letter-spacing: -0.03em;
+    text-transform: uppercase;
+    color: var(--maroon);
+  }
+  .hero {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 40px;
+  }
+  .hero-text {
+    flex: 1 1 560px;
+  }
+  .hero-text .lead {
+    max-width: 640px;
+  }
+  .hero-photo {
+    flex: 0 1 380px;
+    width: 100%;
+  }
+  .gallery {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 32px;
+    margin-top: 40px;
+  }
+  .gallery > div {
+    flex: 1 1 440px;
+  }
+</style>
